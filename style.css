@@ -1,0 +1,32 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#121212;color:#F7F5F0;
+font-family:Inter,Arial,sans-serif;line-height:1.65}
+header{border-bottom:1px solid #354343;padding:20px 6%}
+header a{color:#F7F5F0;text-decoration:none;font-weight:700}
+main{max-width:1120px;margin:auto;padding:42px 24px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.15}
+h2{font-size:25px}
+h3{font-size:19px}
+a{color:#6DCFC6}
+.label{color:#6DCFC6;font-size:13px;font-weight:700;
+letter-spacing:2px}
+.muted{color:#B2BFC2}
+.card{background:#1B2021;border:1px solid #394747;
+border-radius:14px;padding:24px;margin:18px 0}
+.grid{display:grid;grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.button{display:inline-block;background:#6DCFC6;color:#121212;
+padding:12px 20px;border-radius:7px;text-decoration:none;
+font-weight:700;margin:8px 0}
+.lesson{display:flex;align-items:flex-start;gap:15px;
+border-bottom:1px solid #394747;padding:14px 0}
+.lesson strong{flex:1}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
+details{padding:14px;border-bottom:1px solid #394747}
+summary{cursor:pointer;font-weight:bold}
+pre{padding:18px;background:#0D1010;overflow:auto;
+border-radius:8px;white-space:pre-wrap}
+footer{padding:30px;text-align:center;color:#B2BFC2}
+@media print{body{background:white;color:black}
+header,footer,iframe,.button{display:none}.card{background:white}}

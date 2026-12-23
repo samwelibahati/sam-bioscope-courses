@@ -1,0 +1,8 @@
+Genomic interval: 1608 bp
+Exon lengths: [142, 223, 263]
+Transcript: 628 nt
+Coding sequence: 444 nt
+First six residues: MVHLTP
+Codons including stop: 148
+Encoded protein: 147 aa
+PASS: exact reference agreement

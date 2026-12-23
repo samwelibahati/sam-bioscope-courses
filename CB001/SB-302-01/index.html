@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is Bioinformatics? | Sam Bioscope</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a href="../../index.html">SAM BIOSCOPE / OPEN COURSES</a></header>
+<main>
+<p><a href="../index.html">← Course curriculum</a></p>
+<p class="label">CB001-L001 · MODULE 01</p>
+<h1>What Is Bioinformatics?</h1>
+<p>Follow biological information from a living system to a
+digital representation, computational analysis and scientific evidence.</p>
+<h2>Watch the lesson</h2>
+<section class="card"><p class="label">PART A</p><h2>What is bioinformatics?</h2><p>10:47 minutes</p>
+<iframe src="https://www.youtube-nocookie.com/embed/cDUpudSWit0"
+title="What is bioinformatics?" loading="lazy" allowfullscreen></iframe>
+<a class="button" href="https://www.youtube.com/watch?v=cDUpudSWit0">
+Watch on YouTube</a></section><section class="card"><p class="label">PART B</p><h2>Representing biological information</h2><p>11:04 minutes</p>
+<iframe src="https://www.youtube-nocookie.com/embed/bfw3GN6CpbQ"
+title="Representing biological information" loading="lazy" allowfullscreen></iframe>
+<a class="button" href="https://www.youtube.com/watch?v=bfw3GN6CpbQ">
+Watch on YouTube</a></section>
+<h2>Learning objectives</h2>
+<div class="card">
+<ul>
+<li>Define bioinformatics and explain its interdisciplinary nature.</li>
+<li>Distinguish biological sequence, annotation and metadata.</li>
+<li>Explain reference assemblies, accessions and sequence versions.</li>
+<li>Interpret genomic coordinates and strand orientation.</li>
+<li>Reconstruct a transcript and translate its coding sequence.</li>
+<li>Explain reproducibility and reference-sequence validation.</li>
+</ul>
+</div>
+
+<h2>Study guide</h2>
+<div class="card">
+<h3>1. Definition of bioinformatics</h3>
+<p>Bioinformatics is the interdisciplinary study and application of
+computational and quantitative methods to collect, organise, analyse
+and interpret biological information. Biology provides meaningful
+questions; computer science provides representations and algorithms;
+mathematics describes relationships; and statistics evaluates
+variation and uncertainty.</p>
+
+<h3>2. Biological information</h3>
+<p>A sequence represents ordered nucleotide or amino-acid symbols.
+Annotation describes biological features associated with a record.
+Metadata establishes the identity, source, experimental context and
+provenance of information. These three layers support meaningful
+interpretation and reproducible analysis.</p>
+
+<h3>3. Reference records and coordinates</h3>
+<p>The HBB reference genomic interval on GRCh38.p14, chromosome
+NC_000011.10, spans positions 5,225,464–5,227,071 inclusive.
+Its length is end minus start plus one, or 1,608 bp.
+The gene lies on the minus strand, so exon extraction follows
+decreasing genomic coordinates and reverse-complement orientation.</p>
+
+<h3>4. Transcript reconstruction</h3>
+<p>The three annotated exons contain 142, 223 and 263 nucleotides.
+Their combined length is 628 nucleotides, matching reference
+transcript NM_000518.5. The two intervening introns account for
+980 positions in the genomic interval.</p>
+
+<h3>5. Coding sequence and translation</h3>
+<p>The reference transcript contains a 50-nt 5′ untranslated region,
+a 444-nt coding sequence, and a 134-nt 3′ untranslated region.
+The CDS spans positions 51–494. Its 148 codons include one
+termination codon, resulting in 147 encoded amino acids.
+The first six residues are MVHLTP, and the complete translated
+sequence agrees with NP_000509.1.</p>
+
+<h3>6. Evidence and reproducibility</h3>
+<p>File checksums establish byte-level integrity. Biological
+validation examines whether records agree under the relevant
+sequence representation and genetic code. Reference-sequence
+agreement establishes computational consistency. Expression and
+protein activity are investigated using corresponding experimental
+measurements.</p>
+</div>
+
+<h2>Practical exercise — Human HBB</h2>
+<div class="card">
+<p>Download the Python script and four reference FASTA files
+into the same directory. Run the analysis with Python 3.</p>
+<pre>python3 hbb_practical.py</pre>
+<ul>
+<li><a download href="practical/hbb_practical.py">hbb_practical.py</a></li><li><a download href="practical/HBB_GRCh38_plus.fasta">HBB_GRCh38_plus.fasta</a></li><li><a download href="practical/HBB_GRCh38_minus.fasta">HBB_GRCh38_minus.fasta</a></li><li><a download href="practical/NM_000518.5.fasta">NM_000518.5.fasta</a></li><li><a download href="practical/NP_000509.1.fasta">NP_000509.1.fasta</a></li><li><a download href="practical/expected_output.txt">expected_output.txt</a></li><li><a download href="practical/SHA256SUMS.txt">SHA256SUMS.txt</a></li>
+</ul>
+<p>The exercise uses the archived public human reference sequences
+used in the documentary.</p>
+</div>
+
+<h2>Examination and self-assessment</h2>
+<div class="card">
+
+<details>
+<summary>1. Define bioinformatics and explain four contributing disciplines.</summary>
+<p>Bioinformatics uses computational and quantitative approaches
+to investigate biological information. Biology provides the questions
+and interpretive context; computer science provides algorithms and
+data structures; mathematics describes relationships and models;
+statistics provides methods for analysing variation and uncertainty.</p>
+</details>
+
+<details>
+<summary>2. Distinguish sequence, annotation and metadata using HBB.</summary>
+<p>The nucleotide symbols ATG GTG CAT CTG represent sequence.
+The CDS feature at positions 51–494 is annotation. The organism
+Homo sapiens and reference context describe the record's identity
+and provenance as metadata.</p>
+</details>
+
+<details>
+<summary>3. Why do coordinates depend on the reference assembly?</summary>
+<p>Genomic coordinates identify positions within a particular
+reference sequence. Different assemblies can have differences in
+sequence organisation and length. Therefore, meaningful coordinates
+require the associated assembly, chromosome accession, coordinate
+convention and strand.</p>
+</details>
+
+<details>
+<summary>4. Explain how the 628-nt reference transcript is reconstructed.</summary>
+<p>Extract the three annotated genomic exon intervals. Convert each
+to its reverse complement because HBB lies on the minus strand.
+Concatenate the exons in transcript order. Their lengths,
+142 + 223 + 263, total 628 nucleotides. Compare the reconstructed
+sequence with NM_000518.5 position by position.</p>
+</details>
+
+<details>
+<summary>5. Why do 444 coding nucleotides encode 147 amino acids?</summary>
+<p>Dividing 444 by three yields 148 complete codons. The final
+codon is a termination signal. The preceding 147 codons specify
+amino acids, yielding the 147-residue encoded reference sequence.</p>
+</details>
+
+<details>
+<summary>6. Differentiate file integrity from biological validation.</summary>
+<p>File integrity establishes whether the archived file bytes agree
+with their recorded checksums. Biological validation evaluates
+whether the biological sequences agree under the relevant
+computational rules. In this investigation, independent reference
+reconstruction and translation establish exact sequence agreement.</p>
+</details>
+</div>
+
+<h2>Scientific references</h2>
+<div class="card">
+<ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/gene/3043">NCBI HBB Gene</a></li><li><a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5">Reference RNA</a></li><li><a href="https://www.ncbi.nlm.nih.gov/protein/NP_000509.1">Reference protein</a></li><li><a href="https://genome.ucsc.edu/">UCSC Genome Browser</a></li><li><a href="https://www.rcsb.org/structure/4HHB">Haemoglobin structure</a></li><li><a href="https://www.rcsb.org/structure/1BNA">B-DNA structure</a></li><li><a href="https://www.rcsb.org/structure/5LZS">Elongation complex</a></li><li><a href="https://www.rcsb.org/structure/5LZU">Termination complex</a></li>
+</ul>
+</div>
+<p class="muted">Next lesson: What is computational biology?</p>
+</main>
+<footer>The extraordinary science of being alive.</footer>
+</body></html>
